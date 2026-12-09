@@ -11,5 +11,12 @@ data "aws_ec2_transit_gateway_route_table_propagations" "ec2_transit_gateway_rou
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
